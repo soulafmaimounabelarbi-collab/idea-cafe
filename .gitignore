@@ -1,0 +1,25 @@
+# --- added for GitHub: never commit these ---
+node_modules/
+dist/
+build/
+release/
+out/
+.next/
+.vite/
+.expo/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+venv/
+.venv/
+__pycache__/
+*.pyc
+uploads/
+*.log
+.DS_Store
+Thumbs.db

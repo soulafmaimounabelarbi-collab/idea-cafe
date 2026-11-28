@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   CSS Custom Properties — Skills Café Theme
+   ============================================= */
+:root {
+  --font-size: 16px;
+
+  /* ── Warm Cream Base ── */
+  --background:         #FBF4EB;   /* page background  */
+  --foreground:         #3A2318;   /* primary text     */
+
+  /* ── Cards & Surfaces ── */
+  --card:               #F5EDE0;
+  --card-foreground:    #4D2F1F;
+  --popover:            #F0E6D5;
+  --popover-foreground: #3A2318;
+
+  /* ── Brand Accent (Gold/Espresso) ── */
+  --primary:            #C4883C;   /* CTA buttons, active tabs  */
+  --primary-foreground: #FBF4EB;   /* text on primary buttons   */
+
+  /* ── Secondary Surfaces ── */
+  --secondary:          #EDE0CE;
+  --secondary-foreground:#6B3E20;
+
+  /* ── Muted / Subtle ── */
+  --muted:              #E8D9C5;
+  --muted-foreground:   #9A6E45;
+
+  /* ── Accent Highlight ── */
+  --accent:             #D4A574;
+  --accent-foreground:  #3A2318;
+
+  /* ── Danger ── */
+  --destructive:        #c0392b;
+  --destructive-foreground: #ffffff;
+
+  /* ── Borders & Inputs ── */
+  --border:             #DFD0BA;
+  --input:              transparent;
+  --input-background:   #F0E6D5;
+  --switch-background:  #DFD0BA;
+
+  /* ── Typography Weights ── */
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+
+  /* ── Ring / Focus ── */
+  --ring: #C4883C;
+
+  /* ── Charts ── */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --radius: 0.75rem;
+
+  /* ── Sidebar ── */
+  --sidebar:                    #F0E6D5;
+  --sidebar-foreground:         #3A2318;
+  --sidebar-primary:            #C4883C;
+  --sidebar-primary-foreground: #FBF4EB;
+  --sidebar-accent:             #EDE0CE;
+  --sidebar-accent-foreground:  #6B3E20;
+  --sidebar-border:             #DFD0BA;
+  --sidebar-ring:               #C4883C;
+}
+
+/* =============================================
+   Base Reset & Defaults
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-color: var(--border);
+  outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+}
+
+html {
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  font-size: var(--font-size);
+}
+
+body {
+  background-color: #FBF4EB;
+  color: var(--foreground);
+  font-family: 'Tajawal', 'Cairo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================================
+   Typography
+   ============================================= */
+h1 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+label {
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+button {
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+input {
+  font-size: 1rem;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}
+
+/* =============================================
+   Scrollbar
+   ============================================= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--muted); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 9999px; }
+
+/* =============================================
+   Custom Utilities
+   ============================================= */
+@layer utilities {
+  .rtl-flip { transform: scaleX(-1); }
+}
+
+/* =============================================
+   Custom Components
+   ============================================= */
+@layer components {
+  .input-base {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--foreground);
+    background-color: var(--input-background);
+    outline: none;
+    transition: all 0.2s;
+  }
+  .input-base:focus {
+    box-shadow: 0 0 0 2px var(--ring);
+    border-color: transparent;
+  }
+
+  .card {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border-radius: calc(var(--radius) + 4px);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .badge-pending {
+    background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    color: var(--primary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-approved {
+    background-color: color-mix(in srgb, #10b981 20%, transparent);
+    color: #6ee7b7;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-rejected {
+    background-color: color-mix(in srgb, var(--destructive) 20%, transparent);
+    color: var(--destructive);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+}
+
+/* =============================================
+   Animations
+   ============================================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up  { animation: fadeUp  0.4s ease both; }
+.animate-scale-in { animation: scaleIn 0.3s ease both; }
